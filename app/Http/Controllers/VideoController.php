@@ -38,8 +38,10 @@ class VideoController extends Controller {
   foreach($mapping as $targets) {
    abort_unless(is_array($targets),422,'Mapping values must be arrays.');
    foreach($targets as $target) {
-    abort_unless(is_string($target) && preg_match('/^[0-9]+:[A-Za-z0-9_]+$/',$target),422,'Invalid mapping target.');
-    [$id,$input]=explode(':',$target,2);
+    abort_unless(is_string($target) && preg_match('/^[0-9]+(?::[0-9]+)*:[A-Za-z0-9_.]+$/',$target),422,'Invalid mapping target.');
+    $separator = strrpos($target, ':');
+    $id = substr($target, 0, $separator);
+    $input = substr($target, $separator + 1);
     abort_unless(isset($graph[$id]['inputs']) && array_key_exists($input,$graph[$id]['inputs']) && !is_array($graph[$id]['inputs'][$input]),422,'Target must point to an existing scalar input.');
    }
   }

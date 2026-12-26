@@ -17,7 +17,10 @@ class VideoEngine {
  public function graph(array $graph, array $mapping, array $values): array {
   foreach ($values as $key=>$value) {
    foreach (($mapping[$key] ?? []) as $target) {
-    [$node,$input] = explode(':',$target,2);
+    $separator = strrpos($target, ':');
+    if ($separator === false) { throw new RuntimeException('Invalid mapping target.'); }
+    $node = substr($target, 0, $separator);
+    $input = substr($target, $separator + 1);
     if (!isset($graph[$node]['inputs']) || !array_key_exists($input,$graph[$node]['inputs'])) { throw new RuntimeException('Invalid workflow mapping: '.$target); }
     $graph[$node]['inputs'][$input] = $value;
    }
