@@ -1,0 +1,22 @@
+[Unit]
+Description=Groya private V22-A engine bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=groya-video
+Group=groya-video
+WorkingDirectory=/opt/groya-video/bridge
+EnvironmentFile=/etc/groya-video.env
+ExecStart=/opt/groya-video/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8780 --workers 1
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/groya-video
+
+[Install]
+WantedBy=multi-user.target

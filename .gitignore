@@ -38,3 +38,8 @@ yarn-error.log
 /boost.json
 /opencode.json
 /opencode.jsonc
+
+/storage/app/private/groya-bridge.env
+/storage/app/private/groya-video/
+/app/GroyaBridge/.venv/
+__pycache__/
